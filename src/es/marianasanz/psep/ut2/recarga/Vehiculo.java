@@ -23,7 +23,6 @@ public class Vehiculo implements Runnable {
         } catch (InterruptedException e) {
             cancelado = true;
             Thread.currentThread().interrupt();
-            throw new RuntimeException(e);
         }
     }
 
