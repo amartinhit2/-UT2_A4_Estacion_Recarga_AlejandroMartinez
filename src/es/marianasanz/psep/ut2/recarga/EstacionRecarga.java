@@ -31,14 +31,19 @@ public class EstacionRecarga {
         }
     }
 
-    private void registrarEntrada(String nombre) {
+    private synchronized void registrarEntrada(String nombre) {
         // TODO 6. Amplía el registro con los datos de ocupación.
-        System.out.printf("%s empieza a recargar.%n", nombre);
+        recargando++;
+        if (recargando > maximo) {
+            maximo = recargando;
+        }
+        System.out.printf("%s empieza a recargar. Plazas ocupadas: " + recargando +"%n", nombre);
     }
 
-    private void registrarSalida(String nombre) {
+    private synchronized void registrarSalida(String nombre) {
         // TODO 6. Actualiza la ocupación cuando un vehículo sale.
-        System.out.printf("%s libera su plaza.%n", nombre);
+        recargando--;
+        System.out.printf("%s libera su plaza.%n Plazas ocupadas: " + recargando+ "%n", nombre);
     }
 
     public int getPermisosDisponibles() {
